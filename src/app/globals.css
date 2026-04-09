@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-muted: var(--bg-muted);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  --color-date-hover: var(--date-hover);
+  --color-date-range: var(--date-range);
+  --color-date-today: var(--date-today);
+
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-deep: var(--shadow-deep-color);
+
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-heading: var(--font-outfit), sans-serif;
+}
+
+@layer base {
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-muted: #f1f5f9;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+
+    --date-hover: #f1f5f9;
+    --date-range: rgba(79, 70, 229, 0.1);
+    --date-today: #f59e0b;
+
+    --shadow-deep-color: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    --paper-texture: url('https://www.transparenttextures.com/patterns/felt.png');
+    --ruled-lines: linear-gradient(#e2e8f0 1px, transparent 1px);
+  }
+
+  .dark {
+    --primary: #a5b4fc;
+    --primary-hover: #c7d2fe;
+
+    --bg-primary: #020617;
+    --bg-secondary: #0f172a;
+    --bg-muted: #1e293b;
+
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+    --border-light: #475569;
+
+    --date-hover: #1e293b;
+    --date-range: rgba(165, 180, 252, 0.2);
+    --date-today: #fbbf24;
+
+    --shadow-deep-color: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    --ruled-lines: linear-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+.paper-grain {
+  background-image: var(--paper-texture);
+  opacity: 0.8;
+}
+
+.dark .paper-grain {
+  opacity: 0.2;
+}
+
+.calendar-page {
+  box-shadow: var(--shadow-deep);
+}
+
+.ruled-paper {
+  background-size: 100% 2.05rem;
+  background-image: var(--ruled-lines);
+  line-height: 2.05rem;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(0.5deg);
+  }
+}
+
+.floating-hardware {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes flipDown {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: rotateX(-45deg);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
+
+.flipping {
+  animation: flipDown 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform-origin: top;
+}
+
+.pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(1.05);
+  }
+}
